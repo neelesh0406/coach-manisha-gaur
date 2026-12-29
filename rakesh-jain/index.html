@@ -35,13 +35,19 @@
   <section class="hero" id="hero">
     <div class="container hero-grid">
       <div class="hero-content reveal">
-        <div class="pill-badge">
+        <!-- Dual Audience Switcher -->
+        <div class="audience-switch" role="tablist" aria-label="Audience type">
+          <button class="aud-btn active" data-audience="business" type="button">For Businesses</button>
+          <button class="aud-btn" data-audience="individual" type="button">For Individuals</button>
+        </div>
+
+        <div class="pill-badge" id="heroBadge">
           <span class="pill-dot"></span>
           20+ Years · Belief Scientist · Adventurist
         </div>
-        <h1>Enabling <span>Paradigm Shift</span> Through Experiential Frameworks.</h1>
-        <p class="hero-lead">
-          Tailored outbound &amp; corporate workshops for top-to-middle level leaders. Blending <strong>Behavioural Dynamics</strong>, <strong>NLP (NFNLP, USA)</strong>, and <strong>Mountaineering</strong> so teams assimilate more by doing.
+        <h1 id="heroTitle">Enabling <span>Paradigm Shift</span> Through Experiential Frameworks.</h1>
+        <p class="hero-lead" id="heroLead">
+          Tailored outbound &amp; corporate workshops for CEOs, Directors, and HR leaders. Blending <strong>Behavioural Dynamics</strong>, <strong>NLP (NFNLP, USA)</strong>, and <strong>Mountaineering</strong> so teams assimilate more by doing.
         </p>
 
         <!-- Stars & Faces Social Proof -->
@@ -62,10 +68,12 @@
         </div>
 
         <div class="hero-actions">
-          <a href="https://wa.me/919425077008?text=Hi%20Rakesh%20Sir%2C%20I%20would%20like%20to%20discuss%20a%20corporate%20training%20session." target="_blank" rel="noopener" class="btn btn-primary">
-            Schedule a Discovery Call
+          <a id="heroPrimaryCta" href="https://wa.me/919425077008?text=Hi%20Rakesh%20Sir%2C%20I%20would%20like%20to%20discuss%20a%20corporate%20training%20session." target="_blank" rel="noopener" class="btn btn-primary">
+            Request Corporate Proposal
           </a>
-          <a href="#programs" class="btn btn-secondary">Explore Flagship Programs</a>
+          <button type="button" class="btn btn-secondary" id="openCoursePopupBtn">
+            Upcoming Open Course ✨
+          </button>
         </div>
       </div>
 
@@ -226,6 +234,28 @@
       <span>Experiential Frameworks · Leadership · Team Building</span>
     </div>
   </footer>
+
+  <!-- Upcoming Course Popup Modal -->
+  <div class="modal-backdrop" id="courseModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeCourseModal" type="button" aria-label="Close popup">✕</button>
+      <span class="card-tag">Upcoming Open Batch · Indore</span>
+      <h3 id="modalTitle">Paradigm Shift &amp; Fire Walk Experience</h3>
+      <p class="modal-desc">
+        A rare open-enrollment experiential workshop for leaders, entrepreneurs, and individuals ready to break limiting beliefs.
+      </p>
+      <ul class="modal-details">
+        <li><strong>Format:</strong> 1-Day Immersive In-Person Workshop</li>
+        <li><strong>Location:</strong> Indore (Venue shared on confirmation)</li>
+        <li><strong>Seats:</strong> Limited to 25 participants</li>
+      </ul>
+      <div class="modal-actions">
+        <a href="https://wa.me/919425077008?text=Hi%20Rakesh%20Sir%2C%20please%20add%20me%20to%20the%20priority%20waitlist%20for%20the%20upcoming%20open%20course." target="_blank" rel="noopener" class="btn btn-primary">
+          Join Priority Waitlist on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
