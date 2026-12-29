@@ -62,10 +62,14 @@ const audienceCopy = {
   }
 };
 
+const gstNote = document.getElementById('gstNote');
+const businessCarouselSection = document.getElementById('businessCarouselSection');
+
 audBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     audBtns.forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
+    const isBusiness = btn.dataset.audience === 'business';
     const mode = audienceCopy[btn.dataset.audience];
     if (mode && heroBadge && heroTitle && heroLead && heroPrimaryCta) {
       heroBadge.innerHTML = mode.badge;
@@ -74,8 +78,40 @@ audBtns.forEach((btn) => {
       heroPrimaryCta.textContent = mode.ctaText;
       heroPrimaryCta.href = mode.ctaHref;
     }
+    if (gstNote) gstNote.classList.toggle('hidden', !isBusiness);
+    if (businessCarouselSection) businessCarouselSection.classList.toggle('hidden', !isBusiness);
   });
 });
+
+// Business Workshop Carousel
+const carouselTrack = document.getElementById('carouselTrack');
+const prevSlideBtn = document.getElementById('prevSlide');
+const nextSlideBtn = document.getElementById('nextSlide');
+const carouselDots = document.getElementById('carouselDots');
+
+if (carouselTrack && carouselDots) {
+  const slides = carouselTrack.querySelectorAll('.carousel-slide');
+  let current = 0;
+
+  slides.forEach((_, idx) => {
+    const dot = document.createElement('button');
+    dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+    if (idx === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goToSlide(idx));
+    carouselDots.appendChild(dot);
+  });
+
+  function goToSlide(index) {
+    current = (index + slides.length) % slides.length;
+    carouselTrack.style.transform = `translateX(-${current * 100}%)`;
+    carouselDots.querySelectorAll('button').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  if (prevSlideBtn) prevSlideBtn.addEventListener('click', () => goToSlide(current - 1));
+  if (nextSlideBtn) nextSlideBtn.addEventListener('click', () => goToSlide(current + 1));
+}
 
 // Upcoming Course Popup Modal
 const courseModal = document.getElementById('courseModal');

@@ -392,32 +392,149 @@ a { color: inherit; text-decoration: none; }
 .footer { padding: 1.75rem 0; font-size: 0.85rem; color: var(--muted); }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
 
-/* Dual Audience Switcher */
-.audience-switch {
-  display: inline-flex;
+/* Prominent Dual Audience Switcher */
+.audience-switch-lg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.25rem;
-  margin-bottom: 1.1rem;
-  gap: 0.25rem;
+  border: 1.5px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.4rem;
+  margin-bottom: 1.35rem;
+  box-shadow: 0 6px 20px rgba(23, 23, 23, 0.04);
 }
 
 .aud-btn {
   border: none;
   background: transparent;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--muted);
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  text-align: left;
   cursor: pointer;
   transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.aud-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.aud-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
 .aud-btn.active {
   background: var(--brand);
+}
+
+.aud-btn.active .aud-title,
+.aud-btn.active .aud-sub {
   color: #fff;
+}
+
+.gst-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.65rem;
+  font-size: 0.84rem;
+  margin-bottom: 1.5rem;
+}
+
+.gst-note.hidden,
+.carousel-section.hidden {
+  display: none;
+}
+
+/* Business Carousel */
+.carousel-wrap {
+  position: relative;
+  max-width: 740px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carousel-slide {
+  min-width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fef5f2 0%, #fee8e0 100%);
+}
+
+.slide-placeholder {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brand);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-btn.prev { left: 12px; }
+.carousel-btn.next { right: 12px; }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.45rem;
+}
+
+.carousel-dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(23, 23, 23, 0.25);
+  cursor: pointer;
+}
+
+.carousel-dots button.active {
+  background: var(--brand);
+  width: 20px;
+  border-radius: 999px;
 }
 
 /* Upcoming Course Modal */
@@ -425,8 +542,8 @@ a { color: inherit; text-decoration: none; }
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(23, 23, 23, 0.55);
-  backdrop-filter: blur(4px);
+  background: rgba(23, 23, 23, 0.65);
+  backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -438,47 +555,81 @@ a { color: inherit; text-decoration: none; }
 }
 
 .modal-card {
-  position: relative;
   background: var(--surface);
-  border: 1px solid var(--border);
   border-radius: 1.25rem;
-  padding: 2rem;
-  max-width: 460px;
+  overflow: hidden;
+  max-width: 480px;
   width: 100%;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+}
+
+.modal-header {
+  background: var(--brand);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .modal-close {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  background: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
   border: none;
-  font-size: 1.1rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.9rem;
   cursor: pointer;
-  color: var(--muted);
 }
 
-.modal-card h3 {
+.modal-body {
+  padding: 1.75rem;
+}
+
+.modal-body h3 {
   font-size: 1.65rem;
   margin-bottom: 0.6rem;
+  color: var(--text);
 }
 
 .modal-desc {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: var(--muted);
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.25rem;
 }
 
-.modal-details {
-  list-style: none;
+.modal-grid {
   display: grid;
-  gap: 0.45rem;
-  font-size: 0.88rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
   margin-bottom: 1.5rem;
-  padding: 0.9rem 1rem;
+}
+
+.modal-stat {
   background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
+  padding: 0.7rem;
+}
+
+.modal-stat span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.modal-stat strong {
+  font-size: 0.85rem;
+  color: var(--text);
 }
 
 .modal-actions .btn {

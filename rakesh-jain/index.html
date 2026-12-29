@@ -35,20 +35,31 @@
   <section class="hero" id="hero">
     <div class="container hero-grid">
       <div class="hero-content reveal">
-        <!-- Dual Audience Switcher -->
-        <div class="audience-switch" role="tablist" aria-label="Audience type">
-          <button class="aud-btn active" data-audience="business" type="button">For Businesses</button>
-          <button class="aud-btn" data-audience="individual" type="button">For Individuals</button>
+        <!-- Prominent Dual Audience Switcher -->
+        <div class="audience-switch-lg" role="tablist" aria-label="Select your track">
+          <button class="aud-btn active" data-audience="business" type="button">
+            <span class="aud-title">🏢 For Businesses</span>
+            <span class="aud-sub">CEOs, Directors &amp; Teams</span>
+          </button>
+          <button class="aud-btn" data-audience="individual" type="button">
+            <span class="aud-title">✨ For Individuals</span>
+            <span class="aud-sub">Open Workshops &amp; Growth</span>
+          </button>
         </div>
 
         <div class="pill-badge" id="heroBadge">
           <span class="pill-dot"></span>
-          20+ Years · Belief Scientist · Adventurist
+          20+ Years · Corporate &amp; Executive Training
         </div>
         <h1 id="heroTitle">Enabling <span>Paradigm Shift</span> Through Experiential Frameworks.</h1>
         <p class="hero-lead" id="heroLead">
           Tailored outbound &amp; corporate workshops for CEOs, Directors, and HR leaders. Blending <strong>Behavioural Dynamics</strong>, <strong>NLP (NFNLP, USA)</strong>, and <strong>Mountaineering</strong> so teams assimilate more by doing.
         </p>
+
+        <!-- Business Billing & GST Note (visible in Business mode) -->
+        <div class="gst-note" id="gstNote">
+          ✓ <strong>Corporate Ready:</strong> Official Business Bill &amp; GST-Compliant Invoicing Provided
+        </div>
 
         <!-- Stars & Faces Social Proof -->
         <div class="social-proof">
@@ -115,6 +126,33 @@
         <span>Kirloskar Brothers</span>
         <span>Eicher TAFE</span>
         <span>The Daly College</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Workshop Carousel (visible in Business mode) -->
+  <section class="section carousel-section" id="businessCarouselSection">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Corporate Workshops in Action</span>
+        <h2>Experiential Sessions for Leadership Teams</h2>
+        <p>Glimpses from outbound retreats, Fire Walk breakthroughs, and executive team-building.</p>
+      </div>
+      <div class="carousel-wrap reveal">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide">
+            <div class="slide-placeholder">Picture 1 · Corporate Outbound &amp; Team Synergy</div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-placeholder">Picture 2 · Executive Leadership &amp; Fire Walk</div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-placeholder">Picture 3 · Drum Circle &amp; Group Debrief</div>
+          </div>
+        </div>
+        <button class="carousel-btn prev" id="prevSlide" type="button" aria-label="Previous slide">‹</button>
+        <button class="carousel-btn next" id="nextSlide" type="button" aria-label="Next slide">›</button>
+        <div class="carousel-dots" id="carouselDots"></div>
       </div>
     </div>
   </section>
@@ -238,21 +276,34 @@
   <!-- Upcoming Course Popup Modal -->
   <div class="modal-backdrop" id="courseModal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="closeCourseModal" type="button" aria-label="Close popup">✕</button>
-      <span class="card-tag">Upcoming Open Batch · Indore</span>
-      <h3 id="modalTitle">Paradigm Shift &amp; Fire Walk Experience</h3>
-      <p class="modal-desc">
-        A rare open-enrollment experiential workshop for leaders, entrepreneurs, and individuals ready to break limiting beliefs.
-      </p>
-      <ul class="modal-details">
-        <li><strong>Format:</strong> 1-Day Immersive In-Person Workshop</li>
-        <li><strong>Location:</strong> Indore (Venue shared on confirmation)</li>
-        <li><strong>Seats:</strong> Limited to 25 participants</li>
-      </ul>
-      <div class="modal-actions">
-        <a href="https://wa.me/919425077008?text=Hi%20Rakesh%20Sir%2C%20please%20add%20me%20to%20the%20priority%20waitlist%20for%20the%20upcoming%20open%20course." target="_blank" rel="noopener" class="btn btn-primary">
-          Join Priority Waitlist on WhatsApp
-        </a>
+      <div class="modal-header">
+        <span class="modal-pill">Upcoming Open Batch · Indore</span>
+        <button class="modal-close" id="closeCourseModal" type="button" aria-label="Close popup">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 id="modalTitle">Paradigm Shift &amp; Fire Walk Experience</h3>
+        <p class="modal-desc">
+          A rare open-enrollment experiential workshop for leaders, entrepreneurs, and individuals ready to break limiting beliefs.
+        </p>
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <span>Format</span>
+            <strong>1-Day In-Person</strong>
+          </div>
+          <div class="modal-stat">
+            <span>Location</span>
+            <strong>Indore, MP</strong>
+          </div>
+          <div class="modal-stat">
+            <span>Batch Size</span>
+            <strong>Max 25 Seats</strong>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a href="https://wa.me/919425077008?text=Hi%20Rakesh%20Sir%2C%20please%20add%20me%20to%20the%20priority%20waitlist%20for%20the%20upcoming%20open%20course." target="_blank" rel="noopener" class="btn btn-primary">
+            Join Priority Waitlist on WhatsApp
+          </a>
+        </div>
       </div>
     </div>
   </div>
